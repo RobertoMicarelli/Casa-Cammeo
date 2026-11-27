@@ -47,7 +47,8 @@ document.addEventListener("DOMContentLoaded", function () {
   if (box) {
     const c = window.CASA_CONFIG || {};
     const items = [];
-    if (c.whatsapp) items.push(`<a class="btn btn-primary" href="https://wa.me/${encodeURIComponent(c.whatsapp)}?text=${encodeURIComponent("Ciao, vorrei informazioni su Casa Cammeo.")}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>WhatsApp</a>`);
+    const wa = [].concat(c.whatsapp || []).map(w => typeof w === "string" ? { nome: "", numero: w } : w).filter(w => w.numero);
+    wa.forEach(w => items.push(`<a class="btn btn-primary" href="https://wa.me/${encodeURIComponent(w.numero)}?text=${encodeURIComponent("Ciao, vorrei informazioni su Casa Cammeo.")}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>WhatsApp${w.nome ? " " + w.nome : ""}</a>`));
     if (c.email) items.push(`<a class="btn btn-ghost" href="mailto:${c.email}?subject=${encodeURIComponent("Disponibilità Casa Cammeo")}"><svg><use href="#i-mail"/></svg>Email</a>`);
     if (c.telefono) items.push(`<a class="btn btn-ghost" href="tel:${c.telefono.replace(/\s/g, "")}"><svg><use href="#i-phone"/></svg>${c.telefono}</a>`);
     if (c.booking) items.push(`<a class="btn btn-ghost" href="${c.booking}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Prenota su Booking.com</a>`);
