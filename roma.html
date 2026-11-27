@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roma da Casa Cammeo</title>
+<meta name="description" content="Itinerari con i mezzi pubblici da Casa Cammeo (Roma Aurelio) ai monumenti più importanti di Roma: San Pietro, Musei Vaticani, Castel Sant'Angelo, Spagna, Trevi, Pantheon, Colosseo.">
+<meta name="theme-color" content="#b5542b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b5542b'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='32' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span>Casa Cammeo</a>
+    <ul class="nav-links">
+      <li><a href="index.html#casa">La casa</a></li>
+      <li><a href="index.html#foto">Foto</a></li>
+      <li><a href="index.html#planimetria">Planimetria</a></li>
+      <li><a href="index.html#posizione">Posizione</a></li>
+      <li><a href="roma.html" aria-current="true">Roma da qui</a></li>
+    </ul>
+    <a class="btn btn-primary" href="index.html#contatti">Disponibilità</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mmenu" aria-label="Apri il menu">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mmenu" aria-label="Menu">
+    <a href="index.html#casa">La casa</a><a href="index.html#foto">Foto</a><a href="index.html#planimetria">Planimetria</a><a href="index.html#posizione">Posizione</a><a href="roma.html">Roma da qui</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap page-hero">
+    <span class="eyebrow">Roma da qui</span>
+    <h1 style="font-size:clamp(2rem,4.6vw,3.2rem);max-width:20ch">La Città Eterna, a una fermata di bus dalla porta di casa.</h1>
+    <p class="lead">Scegli una meta: sulla mappa compare il percorso con i mezzi pubblici, tappa per tappa, con i tempi stimati. Per l'orario esatto del momento apri l'itinerario in Google Maps.</p>
+  </div>
+
+  <div class="wrap roma-layout">
+    <div id="romaMap" class="roma-map" role="region" aria-label="Mappa dei monumenti e degli itinerari"></div>
+    <div class="roma-side">
+      <ul class="mon-list" id="monList"></ul>
+      <div class="itin" id="itin" aria-live="polite"></div>
+      <div class="legend">
+        <span><i style="background:#8a8178"></i>A piedi</span>
+        <span><i style="background:var(--bus)"></i>Bus</span>
+        <span><i style="background:var(--metroA)"></i>Metro A</span>
+        <span><i style="background:var(--metroB)"></i>Metro B</span>
+      </div>
+      <p class="small muted" style="margin-top:14px">Tempi stimati con attesa media inclusa (5 min bus, 2 min a fermata di metro, 80 m/min a piedi). Il centro storico è ZTL: con i mezzi pubblici è quasi sempre più veloce che in auto. Biglietti ATAC validi su bus e metro (BIT 100 minuti).</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Casa Cammeo</b> · Via Federico Cammeo 13, 00167 Roma · <a href="index.html">Torna alla casa</a></p>
+    <p>Mappe © OpenStreetMap contributors. Itinerari indicativi: verifica sempre in tempo reale prima di partire.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/config.js?v=4"></script>
+<script src="assets/common.js?v=4"></script>
+<script src="assets/roma.js?v=4"></script>
+</body>
+</html>
