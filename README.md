@@ -8,6 +8,9 @@ Minisito statico (HTML/CSS/JS, nessuna build) per l'affitto del bilocale di Via 
 |---|---|
 | `index.html` | Hero, target, video tour, galleria con filtri e lightbox, planimetria interattiva, dotazioni, mappa servizi con distanze, contatti |
 | `roma.html` | Monumenti di Roma con itinerario bus + metro disegnato in mappa, tempi stimati e link a Google Maps in tempo reale. `roma.html?meta=N` apre direttamente la meta N (0 = Musei Vaticani) |
+| `en/index.html`, `en/roma.html` | Versione inglese (registro americano comprensibile anche nel Regno Unito; distanze in metri e piedi/miglia). Selettore lingua con bandierine in alto a destra |
+
+**Lingue.** I testi delle pagine sono nell'HTML di ciascuna lingua; i testi generati dal JavaScript (didascalie, stanze, servizi, itinerari) sono in `assets/*.js` con la funzione `t("italiano", "english")`. La lingua viene letta da `<html lang>`. Se modifichi una pagina italiana, aggiorna a mano anche la gemella in `en/`.
 
 ## Contatti
 

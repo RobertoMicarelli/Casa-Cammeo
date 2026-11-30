@@ -1,5 +1,9 @@
 /* Parti condivise tra le pagine: header, menu, animazioni, contatti, utilità geo */
 window.HOME = { lat: 41.89450, lng: 12.41505, label: "Casa Cammeo", addr: "Via Federico Cammeo 13, 00167 Roma" };
+/* Lingua dalla pagina (<html lang>) e percorso base (le pagine in /en/ usano data-base="../") */
+window.LANG = (document.documentElement.lang || "it").slice(0, 2) === "en" ? "en" : "it";
+window.BASE = document.documentElement.dataset.base || "";
+window.t = function (it, en) { return LANG === "en" ? en : it; };
 
 window.distM = function (a, b) {
   const R = 6371000, r = Math.PI / 180;
@@ -9,7 +13,11 @@ window.distM = function (a, b) {
 };
 /* minuti a piedi: linea d'aria × 1,25 (percorso reale) a 80 m/min */
 window.walkMin = function (m) { return Math.max(1, Math.round((m * 1.25) / 80)); };
-window.fmtM = function (m) { return m < 1000 ? Math.round(m / 10) * 10 + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km"; };
+window.fmtM = function (m) {
+  if (LANG === "en") return m < 1000 ? Math.round(m / 10) * 10 + " m (" + Math.round(m * 3.281 / 10) * 10 + " ft)" : (m / 1000).toFixed(1) + " km (" + (m / 1609).toFixed(1) + " mi)";
+  return m < 1000 ? Math.round(m / 10) * 10 + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km";
+};
+window.walkTxt = function (m) { return walkMin(m) + t(" min a piedi", "-min walk"); };
 
 window.baseTiles = function (map) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -48,11 +56,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const c = window.CASA_CONFIG || {};
     const items = [];
     const wa = [].concat(c.whatsapp || []).map(w => typeof w === "string" ? { nome: "", numero: w } : w).filter(w => w.numero);
-    wa.forEach(w => items.push(`<a class="btn btn-primary" href="https://wa.me/${encodeURIComponent(w.numero)}?text=${encodeURIComponent("Ciao, vorrei informazioni su Casa Cammeo.")}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>WhatsApp${w.nome ? " " + w.nome : ""}</a>`));
-    if (c.email) items.push(`<a class="btn btn-ghost" href="mailto:${c.email}?subject=${encodeURIComponent("Disponibilità Casa Cammeo")}"><svg><use href="#i-mail"/></svg>Email</a>`);
+    wa.forEach(w => items.push(`<a class="btn btn-primary" href="https://wa.me/${encodeURIComponent(w.numero)}?text=${encodeURIComponent(t("Ciao, vorrei informazioni su Casa Cammeo.", "Hi! I'd like some info about Casa Cammeo."))}" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>WhatsApp${w.nome ? " " + w.nome : ""}</a>`));
+    if (c.email) items.push(`<a class="btn btn-ghost" href="mailto:${c.email}?subject=${encodeURIComponent(t("Disponibilità Casa Cammeo", "Casa Cammeo availability"))}"><svg><use href="#i-mail"/></svg>Email</a>`);
     if (c.telefono) items.push(`<a class="btn btn-ghost" href="tel:${c.telefono.replace(/\s/g, "")}"><svg><use href="#i-phone"/></svg>${c.telefono}</a>`);
-    if (c.booking) items.push(`<a class="btn btn-ghost" href="${c.booking}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Prenota su Booking.com</a>`);
-    if (c.airbnb) items.push(`<a class="btn btn-ghost" href="${c.airbnb}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Vedi su Airbnb</a>`);
-    box.innerHTML = items.length ? items.join("") : '<p class="muted">I contatti saranno disponibili a breve.</p>';
+    if (c.booking) items.push(`<a class="btn btn-ghost" href="${c.booking}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>${t("Prenota su Booking.com", "Book on Booking.com")}</a>`);
+    if (c.airbnb) items.push(`<a class="btn btn-ghost" href="${c.airbnb}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>${t("Vedi su Airbnb", "See it on Airbnb")}</a>`);
+    box.innerHTML = items.length ? items.join("") : `<p class="muted">${t("I contatti saranno disponibili a breve.", "Contact details coming soon.")}</p>`;
   }
 });

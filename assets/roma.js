@@ -11,17 +11,17 @@ const A = [
 const B = [["Termini", 41.90166, 12.50079], ["Cavour", 41.89476, 12.49334], ["Colosseo", 41.89094, 12.49190]];
 
 const MON = [
-  { n: "Musei Vaticani e Cappella Sistina", e: "🖼️", c: [41.90647, 12.45364], to: "Cipro", d: "Le collezioni dei Papi e il Giudizio Universale di Michelangelo.", tip: "In alternativa il bus 247, dalla stessa fermata, arriva direttamente a Cipro." },
-  { n: "Basilica e Piazza San Pietro", e: "⛪", c: [41.90223, 12.45651], to: "Ottaviano", d: "Il colonnato del Bernini e la cupola di Michelangelo." },
-  { n: "Castel Sant'Angelo", e: "🏰", c: [41.90306, 12.46630], to: "Lepanto", d: "Il mausoleo di Adriano, con terrazza panoramica sul Tevere." },
-  { n: "Piazza del Popolo", e: "⛲", c: [41.91078, 12.47637], to: "Flaminio", d: "Le chiese gemelle, l'obelisco e la salita al Pincio." },
-  { n: "Piazza di Spagna e Trinità dei Monti", e: "🌸", c: [41.90599, 12.48227], to: "Spagna", d: "La scalinata più famosa del mondo e Via dei Condotti." },
-  { n: "Fontana di Trevi", e: "🪙", c: [41.90093, 12.48331], to: "Barberini", d: "La moneta nella fontana, per tornare a Roma." },
-  { n: "Pantheon", e: "🏛️", c: [41.89861, 12.47687], to: "Spagna", d: "Il tempio con la cupola in calcestruzzo più grande dell'antichità." },
-  { n: "Piazza Navona", e: "🎨", c: [41.89921, 12.47306], to: "Spagna", d: "La Fontana dei Quattro Fiumi e il Borromini." },
-  { n: "Galleria Borghese", e: "🗿", c: [41.91420, 12.49210], to: "Barberini", d: "Bernini e Caravaggio nel cuore di Villa Borghese (su prenotazione)." },
-  { n: "Colosseo", e: "🏟️", c: [41.89021, 12.49223], to: "Colosseo", d: "L'Anfiteatro Flavio, simbolo di Roma nel mondo." },
-  { n: "Foro Romano e Palatino", e: "🏺", c: [41.89246, 12.48532], to: "Colosseo", d: "Il cuore politico e religioso della Roma antica." }
+  { q: "Musei Vaticani", n: t("Musei Vaticani e Cappella Sistina", "Vatican Museums & Sistine Chapel"), e: "🖼️", c: [41.90647, 12.45364], to: "Cipro", d: t("Le collezioni dei Papi e il Giudizio Universale di Michelangelo.", "The Popes' art collections and Michelangelo's Last Judgment."), tip: t("In alternativa il bus 247, dalla stessa fermata, arriva direttamente a Cipro.", "Or hop on bus 247 from the same stop: it goes straight to Cipro, no transfer.") },
+  { q: "Piazza San Pietro", n: t("Basilica e Piazza San Pietro", "St. Peter's Basilica & Square"), e: "⛪", c: [41.90223, 12.45651], to: "Ottaviano", d: t("Il colonnato del Bernini e la cupola di Michelangelo.", "Bernini's colonnade and Michelangelo's dome.") },
+  { q: "Castel Sant'Angelo", n: "Castel Sant'Angelo", e: "🏰", c: [41.90306, 12.46630], to: "Lepanto", d: t("Il mausoleo di Adriano, con terrazza panoramica sul Tevere.", "Hadrian's tomb turned fortress, with a rooftop view over the Tiber.") },
+  { q: "Piazza del Popolo", n: "Piazza del Popolo", e: "⛲", c: [41.91078, 12.47637], to: "Flaminio", d: t("Le chiese gemelle, l'obelisco e la salita al Pincio.", "Twin churches, an Egyptian obelisk and the walk up to the Pincio terrace.") },
+  { q: "Piazza di Spagna", n: t("Piazza di Spagna e Trinità dei Monti", "Spanish Steps"), e: "🌸", c: [41.90599, 12.48227], to: "Spagna", d: t("La scalinata più famosa del mondo e Via dei Condotti.", "The world's most famous staircase, with designer shopping on Via dei Condotti.") },
+  { q: "Fontana di Trevi", n: t("Fontana di Trevi", "Trevi Fountain"), e: "🪙", c: [41.90093, 12.48331], to: "Barberini", d: t("La moneta nella fontana, per tornare a Roma.", "Toss a coin over your shoulder and you're sure to come back to Rome.") },
+  { q: "Pantheon", n: "Pantheon", e: "🏛️", c: [41.89861, 12.47687], to: "Spagna", d: t("Il tempio con la cupola in calcestruzzo più grande dell'antichità.", "The ancient temple with the largest concrete dome of the ancient world.") },
+  { q: "Piazza Navona", n: "Piazza Navona", e: "🎨", c: [41.89921, 12.47306], to: "Spagna", d: t("La Fontana dei Quattro Fiumi e il Borromini.", "Bernini's Fountain of the Four Rivers, street artists and café tables.") },
+  { q: "Galleria Borghese", n: t("Galleria Borghese", "Borghese Gallery"), e: "🗿", c: [41.91420, 12.49210], to: "Barberini", d: t("Bernini e Caravaggio nel cuore di Villa Borghese (su prenotazione).", "Bernini and Caravaggio inside Villa Borghese park (advance booking required).") },
+  { q: "Colosseo", n: t("Colosseo", "Colosseum"), e: "🏟️", c: [41.89021, 12.49223], to: "Colosseo", d: t("L'Anfiteatro Flavio, simbolo di Roma nel mondo.", "The Flavian Amphitheater: the one picture everyone takes home.") },
+  { q: "Foro Romano", n: t("Foro Romano e Palatino", "Roman Forum & Palatine Hill"), e: "🏺", c: [41.89246, 12.48532], to: "Colosseo", d: t("Il cuore politico e religioso della Roma antica.", "Where ancient Rome did its politics, business and worship.") }
 ];
 
 const W = { wait: 5, bus: 8, access: 3, perStop: 2, transfer: 5 };
@@ -30,32 +30,32 @@ const idx = name => A.findIndex(s => s[0] === name);
 function plan(m) {
   const legs = [], geo = [];
   const w1 = walkMin(distM([HOME.lat, HOME.lng], STOP.c));
-  legs.push({ k: "walk", t: `A piedi fino alla fermata ${STOP.n}`, s: fmtM(distM([HOME.lat, HOME.lng], STOP.c)), m: w1 });
+  legs.push({ k: "walk", t: t(`A piedi fino alla fermata ${STOP.n}`, `Walk to the ${STOP.n} bus stop`), s: fmtM(distM([HOME.lat, HOME.lng], STOP.c)), m: w1 });
   geo.push({ k: "walk", p: [[HOME.lat, HOME.lng], STOP.c] });
-  legs.push({ k: "bus", t: "Bus 246 direzione Cornelia", s: "Capolinea Cornelia (Metro A) · attesa media inclusa", m: W.wait + W.bus });
+  legs.push({ k: "bus", t: t("Bus 246 direzione Cornelia", "Bus 246 toward Cornelia"), s: t("Capolinea Cornelia (Metro A) · attesa media inclusa", "Ride to the end of the line, Cornelia (Metro A) · avg. wait included"), m: W.wait + W.bus });
   geo.push({ k: "bus", p: BUS });
   let end;
   if (m.to === "Colosseo") {
     const n = A.length - 1;
-    legs.push({ k: "A", t: "Metro A direzione Anagnina", s: `${n} fermate fino a Termini`, m: W.access + n * W.perStop });
-    legs.push({ k: "B", t: "Metro B direzione Laurentina", s: "2 fermate fino a Colosseo · cambio a Termini", m: W.transfer + 2 * W.perStop });
+    legs.push({ k: "A", t: t("Metro A direzione Anagnina", "Metro Line A toward Anagnina"), s: t(`${n} fermate fino a Termini`, `${n} stops to Termini`), m: W.access + n * W.perStop });
+    legs.push({ k: "B", t: t("Metro B direzione Laurentina", "Metro Line B toward Laurentina"), s: t("2 fermate fino a Colosseo · cambio a Termini", "2 stops to Colosseo · change at Termini"), m: W.transfer + 2 * W.perStop });
     geo.push({ k: "A", p: A.map(s => [s[1], s[2]]) });
     geo.push({ k: "B", p: B.map(s => [s[1], s[2]]) });
     end = B[2];
   } else {
     const n = idx(m.to);
-    legs.push({ k: "A", t: "Metro A direzione Anagnina", s: `${n} ${n === 1 ? "fermata" : "fermate"} fino a ${m.to}`, m: W.access + n * W.perStop });
+    legs.push({ k: "A", t: t("Metro A direzione Anagnina", "Metro Line A toward Anagnina"), s: t(`${n} ${n === 1 ? "fermata" : "fermate"} fino a ${m.to}`, `${n} ${n === 1 ? "stop" : "stops"} to ${m.to}`), m: W.access + n * W.perStop });
     geo.push({ k: "A", p: A.slice(0, n + 1).map(s => [s[1], s[2]]) });
     end = A[n];
   }
   const dEnd = distM([end[1], end[2]], m.c);
-  legs.push({ k: "walk", t: `A piedi fino a ${m.n}`, s: fmtM(dEnd), m: walkMin(dEnd) });
+  legs.push({ k: "walk", t: t(`A piedi fino a ${m.n}`, `Walk to ${m.n}`), s: fmtM(dEnd), m: walkMin(dEnd) });
   geo.push({ k: "walk", p: [[end[1], end[2]], m.c] });
   const tot = legs.reduce((a, l) => a + l.m, 0);
   return { legs, geo, tot, round: Math.round(tot / 5) * 5, stations: geo.filter(g => g.k === "A" || g.k === "B") };
 }
 
-const gmaps = m => "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(HOME.addr) + "&destination=" + encodeURIComponent(m.n + ", Roma");
+const gmaps = m => "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(HOME.addr) + "&destination=" + encodeURIComponent(m.q + ", Roma");
 const STYLE = {
   walk: { color: "#8a8178", weight: 4, dashArray: "2 8", lineCap: "round" },
   bus: { color: "#6b4bb8", weight: 6, opacity: 0.9 },
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
   list.innerHTML = MON.map((m, i) => `<li><button class="mon" data-i="${i}" aria-pressed="false">
       <span class="thumb" aria-hidden="true">${m.e}</span>
       <span><h3>${m.n}</h3><p>${m.d}</p></span>
-      <span class="time">~${plans[i].round}′<small>con i mezzi</small></span></button></li>`).join("");
+      <span class="time">~${plans[i].round}′<small>${t("con i mezzi", "by transit")}</small></span></button></li>`).join("");
 
   let map = null, route = null, monMarkers = [];
   if (window.L) {
@@ -87,10 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function select(i, initial) {
     const m = MON[i], p = plans[i];
     list.querySelectorAll(".mon").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
-    box.innerHTML = `<div class="itin-head"><div><span class="eyebrow" style="margin:0">Itinerario consigliato</span><h3 style="margin:6px 0 0">${m.e} ${m.n}</h3></div><b>~${p.round}′</b></div>
+    box.innerHTML = `<div class="itin-head"><div><span class="eyebrow" style="margin:0">${t("Itinerario consigliato", "Suggested route")}</span><h3 style="margin:6px 0 0">${m.e} ${m.n}</h3></div><b>~${p.round}′</b></div>
       <ol class="legs">${p.legs.map(l => `<li><span class="leg-ico leg-${l.k}">${ICO[l.k]}</span><span><b>${l.t}</b><br><small>${l.s}</small></span><span class="min">${l.m}′</span></li>`).join("")}</ol>
       ${m.tip ? `<p class="small muted">💡 ${m.tip}</p>` : ""}
-      <a class="btn btn-primary" href="${gmaps(m)}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Orari in tempo reale su Google Maps</a>`;
+      <a class="btn btn-primary" href="${gmaps(m)}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>${t("Orari in tempo reale su Google Maps", "Live times on Google Maps")}</a>`;
     if (!map) return;
     if (route) map.removeLayer(route);
     route = L.featureGroup();
